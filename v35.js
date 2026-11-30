@@ -226,7 +226,7 @@ function lockerItems(){
  return map[k]||map.anna;
 }
 function srcCard(links){return '<div class="card"><h3>🔗 '+t('src')+'</h3><p class="muted">'+links+'</p></div>'}
-function lawBox(key){return '<div class="alert y v35law"><b>⚖️ '+t('law')+'.</b> '+t(key)+'</div>'}
+function lawBox(key){return '<div class="alert y v35law"><span aria-hidden="true">⚖️</span><div><b>'+t('law')+'.</b> '+t(key)+'</div></div>'}
 function lead(txt){return '<p class="v35lead">'+t(txt)+' '+DEMO+'</p><p class="muted">'+t('demo')+'</p>'}
 
 // ---------- 1. alert medyczny ----------
@@ -347,7 +347,7 @@ function pageState(){
 function pageQes(){
  const signed=!!st35().qes[per()];
  window.v35Qes=function(){eidSign('Umowa najmu (DEMO) – podpis kwalifikowany UE, projekt z 17.11.2026',()=>{const s=st35();s.qes[per()]=1;put35(s);toast(t('qesDone'));pageQes()})}
- const letter='<div class="card v35letter" lang="pl" data-v32skip="1"><h3>Umowa najmu – wzór pokazowy (DEMO)</h3><p>Zawarta w '+e(city())+' pomiędzy <b>'+e(who())+'</b> (najemcą) a „Lokal DEMO sp. z o.o.” (wynajmującym) na czas oznaczony od 1.12.2026 do 30.11.2027, przedmiot: lokal mieszkalny przy '+e(P().addr||'adresie DEMO')+', czynsz 2 400 zł miesięcznie. To nie jest prawdziwa umowa i nie wywołuje skutków prawnych.</p></div>';
+ const letter='<div class="card v35letter" lang="pl" data-v32skip="1"><h3>Umowa najmu – wzór pokazowy (DEMO)</h3><p>Zawarta w miejscowości '+e(city())+' pomiędzy <b>'+e(who())+'</b> (najemcą) a „Lokal DEMO sp. z o.o.” (wynajmującym) na czas oznaczony od 1.12.2026 do 30.11.2027, przedmiot: lokal mieszkalny przy '+e(P().addr||'adresie DEMO')+', czynsz 2 400 zł miesięcznie. To nie jest prawdziwa umowa i nie wywołuje skutków prawnych.</p></div>';
  shell('✍️ '+t('qesT'),'<div '+lang()+'>'+lead('qesLead')+letter
   +(signed?'<div class="alert g">✅<div>'+t('qesDone')+'</div></div>':'<button type="button" class="btn" onclick="v35Qes()">'+t('qesSign')+'</button>')
   +'<a class="btn ghost" href="#/portfel-unijny">🇪🇺 Portfel unijny a mObywatel</a>'
@@ -473,18 +473,40 @@ const TILES=[
 ];
 
 function injectHome(sc){
- const hero=sc.querySelector('#v31hero')||sc;
+ const hero=sc.querySelector('#v31hero');if(!hero)return;
  const ev=medEvents()[0];const s=st35();
  const unread=ev&&!s.med[ev.id];
- let box=sc.querySelector('#v35home');
+ let box=hero.querySelector('#v35home');
  const key=L()+(unread?'u':'r')+per();
- if(box&&box.dataset.k===key)return;
- if(box)box.remove();
- const alert=unread?'<a class="v35ban" href="#/alert-medyczny" '+lang()+'><b>🩺 '+t('medHome')+'</b><small>'+t('medHomeSub')+' · DEMO</small></a>':'';
- const more='<div class="v35row" '+lang()+'><a href="#/twoj-e-pit">📄 '+t('pitT')+'</a><a href="#/kanaly-alertow">📢 '+t('chT')+'</a><a href="#/karta-parkingowa">♿ '+t('parkT')+'</a></div>';
- const h='<div id="v35home" data-k="'+key+'">'+alert+more+'</div>';
- const strip=hero.querySelector('#v33home')||hero.querySelector('.v31strip')||hero.querySelector('.v31stack');
- if(strip)strip.insertAdjacentHTML('afterend',h);else hero.insertAdjacentHTML('afterbegin',h);
+ if(!box||box.dataset.k!==key){
+  if(box)box.remove();
+  const alert=unread?'<a class="v35ban" href="#/alert-medyczny" '+lang()+'><b>🩺 '+t('medHome')+'</b><small>'+t('medHomeSub')+' · DEMO</small></a>':'';
+  hero.insertAdjacentHTML('afterbegin','<div id="v35home" data-k="'+key+'">'+alert+'</div>');
+ }
+ const short=hero.querySelector('.v31short');
+ if(short){
+  const sk=L();
+  const olds=[...short.querySelectorAll('a[data-v35s]')];
+  if(olds.length!==3||olds.some(a=>a.dataset.k!==sk)){
+   olds.forEach(a=>a.remove());
+   [['#/twoj-e-pit','📄',t('pitT')],['#/kanaly-alertow','📢',t('chT')],['#/karta-parkingowa','♿',t('parkT')]].forEach(([href,ic,lab])=>{
+    const a=document.createElement('a');a.href=href;a.setAttribute('data-v35s','1');a.dataset.k=sk;if(L()!=='pl')a.lang=L();
+    a.innerHTML='<b>'+ic+'</b>'+e(lab);short.appendChild(a);
+   });
+  }
+ }
+ const mb=sc.querySelector('#v31more .v31mb');
+ if(mb){
+  let el=mb.querySelector('#v35matter');
+  if(!unread){if(el)el.remove()}
+  else{
+   const k2=L()+(ev&&ev.id||'');
+   if(!el||el.dataset.k!==k2){
+    if(el)el.remove();
+    mb.insertAdjacentHTML('afterbegin','<a id="v35matter" data-k="'+k2+'" class="alert r" href="#/alert-medyczny" '+lang()+' style="text-decoration:none;color:inherit">🩺<div><b>'+t('medHome')+'</b><br><span class="muted">'+t('medHomeSub')+' · DEMO</span></div></a>');
+   }
+  }
+ }
 }
 function injectBezp(sc){
  if(sc.querySelector('#v35bezp')){const el=sc.querySelector('#v35bezp');if(el.dataset.k===L())return;el.remove()}
@@ -634,7 +656,7 @@ addEventListener('resize',()=>setTimeout(()=>{try{injectTips();injectSide()}catc
 
 const css=document.createElement('style');css.textContent=`
 .v35lead{font-size:1.02em;line-height:1.45;margin:0 0 8px}
-.v35law{margin:0 0 12px}
+.v35law{margin:0 0 12px}.v35law>div{min-width:0;flex:1;overflow-wrap:anywhere}.v35law b{overflow-wrap:normal;white-space:normal}
 .v35hrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .v35ev .btn,.v35doc .btn{margin-top:8px}
 .v35ok{color:#0c6b44;font-weight:700}
