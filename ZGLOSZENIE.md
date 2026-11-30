@@ -15,7 +15,7 @@ Dodatkowy link (repozytorium): https://github.com/tomaszkrawczyk-cmd/mobywatel-k
 | Miejscowość | Warszawa |
 | Zgłaszam jako | Osoba prywatna |
 | Tytuł koncepcji * | mObywatel 3.0 – asystent, który doprowadza sprawę do końca (58 znaków) |
-| Opis * | tekst z sekcji „Pole: Opis” (3993 / 4000 znaków, minimum 30) |
+| Opis * | tekst z sekcji „Pole: Opis” (3879 / 4000 znaków, minimum 30) |
 | Link do klikalnego prototypu * | https://tomaszkrawczyk-cmd.github.io/mobywatel-koncepcja/ |
 | Dodatkowy link | propozycja: https://github.com/tomaszkrawczyk-cmd/mobywatel-koncepcja (albo link do filmu, jeśli powstanie – organizator dopuszcza film jako dodatkowy link) |
 | Polskie modele i technologie | tekst z sekcji „Pole: Polskie modele i technologie” (1418 znaków) |
