@@ -32,11 +32,11 @@ Przed wysłaniem: otworzyć link prototypu w oknie prywatnym (wymóg organizator
 
 mObywatel 3.0 – asystent, który doprowadza sprawę do końca
 
-## Pole: Opis (3993 znaków, limit 4000)
+## Pole: Opis (3879 znaków, limit 4000)
 
 Problem: sprawy urzędowe są rozproszone, a człowiek nie wie, od czego zacząć. Dostaje pismo i nie rozumie terminu, gubi portfel i nie wie, co zastrzec, opiekuje się mamą lub dzieckiem i loguje się w wielu miejscach. Szczególnie dla seniorów, rodziców, opiekunów i osób, które boją się urzędu.
 
-Rozwiązanie: piszesz albo mówisz, co chcesz załatwić, a aplikacja prowadzi przez sprawę: wyjaśnia, liczy przykładowy termin z podstawą prawną, przygotowuje szkic pisma i prosi o potwierdzenie. Nic nie wysyła bez Twojej zgody. Pokaz na czterech fikcyjnych osobach (mama trójki dzieci, przedsiębiorca, opiekunka mamy, student). To koncepcja DEMO na fikcyjnych danych, działa w przeglądarce bez logowania. Względem prototypu wzorcowego: działający asystent, sprawy prowadzone do końca i tryb seniora jednym dotknięciem.
+Rozwiązanie: piszesz albo mówisz, co chcesz załatwić, a aplikacja prowadzi przez sprawę: wyjaśnia, liczy przykładowy termin z podstawą prawną, przygotowuje szkic pisma i prosi o potwierdzenie. Nic nie wysyła bez Twojej zgody. Pokaz na czterech fikcyjnych osobach (mama trójki dzieci, przedsiębiorca, opiekunka mamy, student). To koncepcja DEMO na fikcyjnych danych, działa w przeglądarce bez logowania.
 
 Co działa w prototypie:
 1. Prawdziwy asystent bez płatnego API: Gemma (Cloudflare Workers AI) → reguły w telefonie → polski Bielik 1.5B w przeglądarce, offline, z jawną zgodą na pobranie. Widać, który model odpowiada i dokąd trafia pytanie; pytania o zdrowie wymagają potwierdzenia przed wysłaniem.
