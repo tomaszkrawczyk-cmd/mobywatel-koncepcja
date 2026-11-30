@@ -669,6 +669,17 @@ Dokumenty w mObywatelu działają offline.|Documents in mObywatel work offline.|
 Słuchaj Polskiego Radia (radio na baterie).|Listen to Polish Radio (battery-powered radio).|Слухайте Польське радіо (радіо на батареях).|Слухайце Польскае радыё (радыё на батарэйках).|Hören Sie Polskie Radio (Batterieradio).
 mDowód okażesz bez internetu (kontrola wizualna: hologram, flaga, zegar).|You can show your mDowód without internet (visual check: hologram, flag, clock).|mDowód можна показати без інтернету (візуальна перевірка: голограма, прапор, годинник).|mDowód можна паказаць без інтэрнэту (візуальная праверка: галаграма, сцяг, гадзіннік).|Den mDowód können Sie ohne Internet vorzeigen (Sichtprüfung: Hologramm, Flagge, Uhr).
 Weryfikacja kodem QR wymaga dziś internetu.|QR-code verification currently requires internet.|Перевірка кодом QR сьогодні потребує інтернету.|Праверка кодам QR сёння патрабуе інтэрнэту.|Die Prüfung per QR-Code braucht heute Internet.
+112 tekstem|112 by text|112 текстом|112 тэкстам|112 per Text
+112 tekstem (DEMO)|112 by text (DEMO)|112 текстом (DEMO)|112 тэкстам (DEMO)|112 per Text (DEMO)
+Cichy SOS|Silent SOS|Тихий SOS|Ціхі SOS|Stiller SOS
+Cichy SOS (DEMO)|Silent SOS (DEMO)|Тихий SOS (DEMO)|Ціхі SOS (DEMO)|Stiller SOS (DEMO)
+112 tekstem (nie mogę mówić / nie słyszę)|112 by text (I cannot speak / I cannot hear)|112 текстом (не можу говорити / не чую)|112 тэкстам (не магу гаварыць / не чую)|112 per Text (ich kann nicht sprechen / nicht hören)
+112 tekstem (DEMO) (nie mogę mówić / nie słyszę)|112 by text (DEMO) (I cannot speak / I cannot hear)|112 текстом (DEMO) (не можу говорити / не чую)|112 тэкстам (DEMO) (не магу гаварыць / не чую)|112 per Text (DEMO) (ich kann nicht sprechen / nicht hören)
+Cichy SOS, 112 tekstem i zgłoszenia ze zdjęciami z odciskiem czasu.|Silent SOS, 112 by text and reports with time-stamped photos.|Тихий SOS, 112 текстом і звернення з фото з відміткою часу.|Ціхі SOS, 112 тэкстам і звароты з фота з адзнакай часу.|Stiller SOS, 112 per Text und Meldungen mit zeitgestempelten Fotos.
+Cichy SOS (DEMO), 112 tekstem (DEMO) i zgłoszenia ze zdjęciami z odciskiem czasu.|Silent SOS (DEMO), 112 by text (DEMO) and reports with time-stamped photos.|Тихий SOS (DEMO), 112 текстом (DEMO) і звернення з фото з відміткою часу.|Ціхі SOS (DEMO), 112 тэкстам (DEMO) і звароты з фота з адзнакай часу.|Stiller SOS (DEMO), 112 per Text (DEMO) und Meldungen mit zeitgestempelten Fotos.
+Ścieżka 3 minuty|3-minute path|Шлях на 3 хвилини|Шлях на 3 хвіліны|3-Minuten-Pfad
+Ścieżka 3 minuty – pismo, termin, szkic|3-minute path – letter, deadline, draft|Шлях на 3 хвилини – лист, строк, чернетка|Шлях на 3 хвіліны – ліст, тэрмін, чарнавік|3-Minuten-Pfad – Schreiben, Frist, Entwurf
+Samo pokrewieństwo nie daje dostępu do danych osoby dorosłej. Dostęp wymaga zakresu i zgody (RODO).|Kinship alone does not give access to an adult's data. Access needs a defined scope and consent (GDPR).|Сама спорідненість не дає доступу до даних дорослої особи. Доступ потребує обсягу і згоди (RODO).|Самое сваяцтва не дае доступу да даных дарослай асобы. Доступ патрабуе абсягу і згоды (RODO).|Verwandtschaft allein gibt keinen Zugriff auf Daten einer erwachsenen Person. Der Zugriff braucht einen Umfang und eine Einwilligung (RODO).
 `;
 const LANGS=[['pl','Polski','PL'],['en','English','EN'],['uk','Українська','УКР'],['be','Беларуская','БЕЛ'],['de','Deutsch','DE']];
 const IDX={en:1,uk:2,be:3,de:4};

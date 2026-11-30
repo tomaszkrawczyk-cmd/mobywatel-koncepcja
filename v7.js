@@ -42,7 +42,7 @@ function hwBuy(){const r=$('#hr').value,v=$('#hv').value;let p=HW[r][1];const he
  if(/Master/.test(v))p=Math.round(p*1.6);eidSign(`Przejazd: ${r}, ${v.split(' – ')[0]} – ${_p(p)}`,()=>{S.v7.hw.push({r,d:v.split(' – ')[0]+' • '+new Date().toLocaleDateString('pl-PL'),p});save();bilety();toast('Przejazd opłacony ✅ (DEMO)')})}
 
 // ---------- PRZEWODNIK ----------
-const GUIDE=[['🆘','Jestem w niebezpieczeństwie lub widzę przestępstwo',[['Cichy SOS','#/sos'],['112 tekstem','#/c112'],['Zgłoś na policję','#/report']]],
+const GUIDE=[['🆘','Jestem w niebezpieczeństwie lub widzę przestępstwo',[['Cichy SOS (DEMO)','#/sos'],['112 tekstem (DEMO)','#/c112'],['Zgłoś na policję','#/report']]],
  ['🩺','Źle się czuję / potrzebuję leków',[['Lekarz i czat','#/health'],['e-Recepty','#/recepty'],['Karta ratunkowa','#/plan']]],
  ['👪','Sprawy dzieci i rodziny',[['Rodzina i dzieci','#/family'],['Plan rodzinny','#/plan'],['Pomoc społeczna','#/social']]],
  ['🚆','Jadę gdzieś',[['Bilety i opłaty','#/bilety'],['Bilet PKP','#/travel'],['Dokumenty w podróży','#/wallet']]],
@@ -51,7 +51,7 @@ const GUIDE=[['🆘','Jestem w niebezpieczeństwie lub widzę przestępstwo',[['
  ['🗳️','Chcę mieć wpływ',[['Wybory','#/elections'],['Konsultacje i Sejm','#/influence'],['🔮 Koncepcja: referenda i podpisy online','#/refs'],['🔮 Koncepcja: e-głosowanie','#/vote']]],
  ['🎓','Szkoła i studia',[['e-Matura','#/matura'],['Rekrutacja','#/studia']]],
  ['🏠','Przeprowadzka, auto, firma',[['Pełnomocnik spraw','#/agent'],['Pozwolenie na budowę','#/flow/budowa'],['Taryfa prądu','#/energy']]]];
-const TOUR=[['🏠','Start','Na ekranie głównym widzisz najważniejsze sprawy: terminy, powiadomienia i dokumenty. Nie więcej niż trzy alerty naraz.','#/home'],['🔍','Wyszukiwarka','Wpisz własnymi słowami, co chcesz załatwić („recepta”, „bilet do Krakowa”, „sprzeciw od nakazu”). Znajdziemy właściwą usługę.','#/all'],['🤖','Asystent','Rozumie pytania i zawsze prosi o zatwierdzenie, zanim cokolwiek wyśle.','#/assistant'],['🧩','Pełnomocnik spraw','Przy przeprowadzce, śmierci bliskiej osoby czy założeniu firmy układa plan i wykonuje formalności – każdy krok zatwierdzasz Ty.','#/agent'],['🆘','Bezpieczeństwo','Cichy SOS, 112 tekstem i zgłoszenia ze zdjęciami z odciskiem czasu.','#/sos'],['🔒','Prywatność','Zobacz, kto sprawdzał Twoje dane i co możesz wyłączyć.','#/privacy']];
+const TOUR=[['🏠','Start','Na ekranie głównym widzisz najważniejsze sprawy: terminy, powiadomienia i dokumenty. Nie więcej niż trzy alerty naraz.','#/home'],['🔍','Wyszukiwarka','Wpisz własnymi słowami, co chcesz załatwić („recepta”, „bilet do Krakowa”, „sprzeciw od nakazu”). Znajdziemy właściwą usługę.','#/all'],['🤖','Asystent','Rozumie pytania i zawsze prosi o zatwierdzenie, zanim cokolwiek wyśle.','#/assistant'],['🧩','Pełnomocnik spraw','Przy przeprowadzce, śmierci bliskiej osoby czy założeniu firmy układa plan i wykonuje formalności – każdy krok zatwierdzasz Ty.','#/agent'],['🆘','Bezpieczeństwo','Cichy SOS (DEMO), 112 tekstem (DEMO) i zgłoszenia ze zdjęciami z odciskiem czasu.','#/sos'],['🔒','Prywatność','Zobacz, kto sprawdzał Twoje dane i co możesz wyłączyć.','#/privacy']];
 function guide(){const top=Object.entries(S.v7.use).filter(([k])=>!['home','guide','more'].includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,4);
  shell('🧭 Przewodnik',`<div class="alert b">🧭<div>Nie musisz znać nazw usług. Wybierz, co się u Ciebie dzieje, albo przejdź 2-minutową wycieczkę po aplikacji.</div></div>
  <button class="btn" onclick="tour(0)">▶ Wycieczka po aplikacji (2 min)</button>

@@ -315,7 +315,7 @@ function hubPage(){
  <div class="card"><div class="v33hrow"><h3>🛡️ ${t('shT')}</h3>${DEMO}</div><p class="muted">${t('shWarn')}</p>
   ${(SHL[city]||SHL.Warszawa).map(x=>`<div class="v33sh"><span>🛡️</span><span><b>${e(x[0])}</b><small>${e(x[1])}, ${e(city)}</small></span><b>${e(x[2])}</b></div>`).join('')}
   <a class="btn ghost" href="#/schronienie">🗺️ ${t('shOpen')}</a></div>
- <details class="card v33det" data-v32o="1"><summary>🧰 ${t('moreT')}</summary><div class="grid v33grid">${[['🚨','#/alarm','Tryb alarmowy'],['🆘','#/sos','Cichy SOS'],['💬','#/c112','112 tekstem'],['🛡️','#/schronienie','Gdzie się ukryć'],['🧭','#/plan','Plan rodzinny'],['🎒','#/kit','Plecak'],['🎓','#/wgotowosci','wGotowości'],['🚨','#/zglos-oszustwo','Zgłoś oszustwo'],['🪪','#/offline','Dokumenty offline'],['🛡️','#/security','Alarmy i mapa']].map(x=>`<a class="tile" href="${x[1]}"><b>${x[0]}</b>${e(x[2])}</a>`).join('')}</div></details>
+ <details class="card v33det" data-v32o="1"><summary>🧰 ${t('moreT')}</summary><div class="grid v33grid">${[['🚨','#/alarm','Tryb alarmowy'],['🆘','#/sos','Cichy SOS (DEMO)'],['💬','#/c112','112 tekstem (DEMO)'],['🛡️','#/schronienie','Gdzie się ukryć'],['🧭','#/plan','Plan rodzinny'],['🎒','#/kit','Plecak'],['🎓','#/wgotowosci','wGotowości'],['🚨','#/zglos-oszustwo','Zgłoś oszustwo'],['🪪','#/offline','Dokumenty offline'],['🛡️','#/security','Alarmy i mapa']].map(x=>`<a class="tile" href="${x[1]}"><b>${x[0]}</b>${e(x[2])}</a>`).join('')}</div></details>
  <details class="card v33det" data-v32o="1"><summary>❔ ${t('whyT')}</summary><p class="muted">${t('whyTxt')}</p></details>
  </div>`,{tab:'security'});
  bar();
