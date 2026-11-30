@@ -48,7 +48,8 @@ const TX={
  pb3:['Czytnik nie działa? Podaj numer dokumentu do ręcznego sprawdzenia:','Reader not working? Give the document number for a manual check:','Зчитувач не працює? Назвіть номер документа для ручної перевірки:','Чытнік не працуе? Назавіце нумар дакумента для ручной праверкі:','Lesegerät defekt? Dokumentnummer zur manuellen Prüfung nennen:'],
  how:['Jak to działa','How it works','Як це працює','Як гэта працуе','So funktioniert es'],
  howTxt:['Koncepcja: dokument jest zapisany w telefonie razem z podpisem wydawcy. Kod QR zmienia się co 30 s i jest podpisany kluczem z telefonu (w pokazie: ECDSA P-256 w przeglądarce, bez serwera). Kontroler sprawdza podpis kluczem publicznym, także bez internetu. Nic nie jest wysyłane.','Concept: the document is stored on the phone with the issuer’s signature. The QR code changes every 30 s and is signed with a key on the phone (in the demo: ECDSA P-256 in the browser, no server). The inspector checks it with the public key, even offline. Nothing is sent.','Концепція: документ зберігається в телефоні разом із підписом видавця. QR-код змінюється кожні 30 с і підписаний ключем із телефону (у демо: ECDSA P-256 у браузері, без сервера). Контролер перевіряє підпис публічним ключем, навіть без інтернету. Нічого не надсилається.','Канцэпцыя: дакумент захоўваецца ў тэлефоне разам з подпісам выдаўца. QR-код мяняецца кожныя 30 с і падпісаны ключом з тэлефона (у дэма: ECDSA P-256 у браўзеры, без сервера). Кантралёр правярае подпіс публічным ключом, нават без інтэрнэту. Нічога не адпраўляецца.','Konzept: Das Dokument liegt samt Signatur des Ausstellers auf dem Handy. Der QR-Code wechselt alle 30 s und ist mit einem Schlüssel auf dem Handy signiert (Demo: ECDSA P-256 im Browser, ohne Server). Die Kontrolle prüft mit dem öffentlichen Schlüssel, auch offline. Nichts wird gesendet.'],
- ctlT:['Kontrola dokumentu','Document check','Перевірка документа','Праверка дакумента','Dokumentenkontrolle'],
+ howDiff:['Uwaga: w dzisiejszej aplikacji mObywatel weryfikacja kodem QR wymaga internetu na obu urządzeniach. Tu pokazujemy koncepcję (DEMO) podpisanego kodu QR, który kontroler sprawdza bez sieci.','Note: in today’s official mObywatel app, QR-code verification needs internet on both devices. This screen is a concept (DEMO) of a signed QR code that the inspector can check offline.','Увага: у сьогоднішній програмі mObywatel перевірка кодом QR потребує інтернету на обох пристроях. Тут показана концепція (DEMO) підписаного QR-коду, який контролер перевіряє без мережі.','Увага: у сённяшняй праграме mObywatel праверка кодам QR патрабуе інтэрнэту на абодвух прыладах. Тут паказана канцэпцыя (DEMO) падпісанага QR-кода, які кантралёр правярае без сеткі.','Hinweis: In der heutigen mObywatel-App braucht die Prüfung per QR-Code Internet auf beiden Geräten. Hier zeigen wir ein Konzept (DEMO) eines signierten QR-Codes, den die Kontrolle ohne Netz prüft.'],
+  ctlT:['Kontrola dokumentu','Document check','Перевірка документа','Праверка дакумента','Dokumentenkontrolle'],
  works:['Działa bez internetu','Works without internet','Працює без інтернету','Працуе без інтэрнэту','Funktioniert ohne Internet'],
  newCode:['Nowy kod za {s} s','New code in {s} s','Новий код через {s} с','Новы код праз {s} с','Neuer Code in {s} s'],
  docNo:['Numer dokumentu','Document number','Номер документа','Нумар дакумента','Dokumentnummer'],
@@ -175,6 +176,7 @@ function offPage(){
  const p=PP();const ds=docsFor();
  shell(t('offTitle'),`<div ${lang()}>
  <div class="alert b">📴<div><b>${t('offLead')}</b> ${DEMO}</div></div>
+ <div class="alert y" role="note"><div>${t('howDiff')}</div></div>
  ${netBox()}
  ${ds.map(k=>{const m=DOCMETA[k];return `<div class="v33doc v33-${m.c}">
    <div class="v33dh"><span class="v33ico" aria-hidden="true">${m.ico}</span><span><b>${e(dname(k))}</b><small>${e(p.full||'')} · ${e(docNo(k))}</small></span></div>
@@ -211,6 +213,7 @@ function ctlPage(){
  shell(t('ctlT'),`<div class="muted" ${lang()}>${t('ctlT')} · DEMO</div>`,{nav:false});
  const ov=document.createElement('div');ov.className='v33ctl';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',t('ctlT')+' · '+dname(k));ov.setAttribute('data-v32skip','1');ov.setAttribute('lang',L());
  ov.innerHTML=`<div class="v33ctop"><span class="v33off">📴 ${t('works')}</span><span class="demo">DEMO</span><button type="button" class="v33x" onclick="v33Close()" aria-label="${e(t('close'))}">✕</button></div>
+ <p class="v33diff" role="note">${t('howDiff')}</p>
  <div class="v33card v33-${m.c}">
   <div class="v33holo" aria-hidden="true"></div><div class="v33seal" aria-hidden="true">RP</div>
   <div class="v33ch"><b>${e(dname(k))}</b><span class="v33flag" aria-hidden="true"></span></div>
@@ -422,6 +425,7 @@ details.v33det>summary{cursor:pointer;font-weight:700}details.v33det p{margin:8p
 .v33qrbox svg{display:block;max-width:100%;height:auto}
 .v33ring{width:80%;height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.v33ring i{display:block;height:100%;background:var(--ok);transition:width .9s linear}
 .v33sig{color:var(--mut);font-size:.72em;word-break:break-all}
+.v33diff{margin:8px 14px 0;padding:8px 10px;border-radius:10px;background:#fff6d9;color:#3b2f00;font-size:.82em;line-height:1.35}
 .v33ok{background:#dff5e8;color:#0c5c35;border-radius:12px;padding:10px;font-weight:800}.v33bad{background:#ffe3e6;color:#a3102d;border-radius:12px;padding:10px;font-weight:800}
 .v33manual{background:#ffffff12;border-radius:14px;padding:10px;text-align:center}.v33manual small{display:block;opacity:.85}.v33manual b{font-size:1.5em}
 .v33ctl .btn.ghost{background:transparent;color:#fff;border-color:#fff8}.btn.v33ver{background:#fff;color:#14213d}

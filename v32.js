@@ -664,6 +664,11 @@ Klucz API (zapisywany tylko lokalnie)|API key (stored only locally)|Ключ API
 Trzeba zaktualizować aplikację.|The app needs updating.|Потрібно оновити застосунок.|Трэба абнавіць праграму.|Die App muss aktualisiert werden.
 Aplikacja w pokazie jest aktualna.|The app in the demo is up to date.|Застосунок у демонстрації оновлений.|Праграма ў паказе абноўленая.|Die App in der Demo ist aktuell.
 Skrzynka e-Doręczenia|e-Doręczenia inbox (e-delivery)|Скринька e-Doręczenia (е-доставка)|Скрынка e-Doręczenia (э-дастаўка)|Postfach e-Doręczenia (E-Zustellung)
+Brak prądu i internetu|Power and internet outage|Відсутність світла та інтернету|Адсутнасць току і інтэрнэту|Strom- und Internetausfall
+Dokumenty w mObywatelu działają offline.|Documents in mObywatel work offline.|Документи в mObywatel працюють офлайн.|Дакументы ў mObywatel працуюць афлайн.|Dokumente in mObywatel funktionieren offline.
+Słuchaj Polskiego Radia (radio na baterie).|Listen to Polish Radio (battery-powered radio).|Слухайте Польське радіо (радіо на батареях).|Слухайце Польскае радыё (радыё на батарэйках).|Hören Sie Polskie Radio (Batterieradio).
+mDowód okażesz bez internetu (kontrola wizualna: hologram, flaga, zegar).|You can show your mDowód without internet (visual check: hologram, flag, clock).|mDowód можна показати без інтернету (візуальна перевірка: голограма, прапор, годинник).|mDowód можна паказаць без інтэрнэту (візуальная праверка: галаграма, сцяг, гадзіннік).|Den mDowód können Sie ohne Internet vorzeigen (Sichtprüfung: Hologramm, Flagge, Uhr).
+Weryfikacja kodem QR wymaga dziś internetu.|QR-code verification currently requires internet.|Перевірка кодом QR сьогодні потребує інтернету.|Праверка кодам QR сёння патрабуе інтэрнэту.|Die Prüfung per QR-Code braucht heute Internet.
 `;
 const LANGS=[['pl','Polski','PL'],['en','English','EN'],['uk','Українська','УКР'],['be','Беларуская','БЕЛ'],['de','Deutsch','DE']];
 const IDX={en:1,uk:2,be:3,de:4};
