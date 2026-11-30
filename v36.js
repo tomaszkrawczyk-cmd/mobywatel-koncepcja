@@ -200,10 +200,7 @@ function injectGuide(sc){
 }
 function injectFam(sc){
  if(!sc||sc.querySelector('#v36rodo'))return;
- const html='<p id="v36rodo" class="v36rodo" '+lang()+'>'+e(t('rodo'))+'</p>';
- const intro=[...sc.querySelectorAll('.alert')].find(a=>/13\+|dzieci w jednym|Sprawy dzieci|children in one|дитин|дзяцей|Kinder in /i.test(a.innerText||''));
- if(intro)intro.insertAdjacentHTML('afterend',html);
- else sc.insertAdjacentHTML('afterbegin',html);
+ sc.insertAdjacentHTML('afterbegin','<p id="v36rodo" class="v36rodo" '+lang()+'>'+e(t('rodo'))+'</p>');
 }
 function injectSide(){
  const j=document.querySelector('.side ul.jump');if(!j||document.getElementById('v36side'))return;
