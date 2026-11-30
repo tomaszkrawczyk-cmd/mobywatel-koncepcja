@@ -26,16 +26,20 @@ const TX={
  plain:['Po ludzku','In plain language','Простими словами','Простымі словамі','Auf einfache Weise'],
  s2t:['Termin z podstawą prawną','Deadline with legal basis','Строк із правовою підставою','Тэрмін з прававой падставай','Frist mit Rechtsgrundlage'],
  delivered:['Data doręczenia (DEMO)','Delivery date (DEMO)','Дата вручення (DEMO)','Дата ўручэння (DEMO)','Zustelldatum (DEMO)'],
+ letterDt:['Data wezwania','Date of the summons','Дата вимоги','Дата патрабавання','Datum des Schreibens'],
+ buyDt:['Zakup pojazdu','Vehicle purchase','Купівля авто','Купля аўто','Fahrzeugkauf'],
+ rawEnd:['Koniec 7 dni (11.11 – święto)','End of the 7 days (11.11 – public holiday)','Кінець 7 днів (11.11 – свято)','Канец 7 дзён (11.11 – свята)','Ende der 7 Tage (11.11 – Feiertag)'],
+ afterShift:['Po przesunięciu (art. 57 § 4 k.p.a.)','After the shift (Art. 57 § 4 k.p.a.)','Після перенесення (ст. 57 § 4 k.p.a.)','Пасля пераносу (арт. 57 § 4 k.p.a.)','Nach der Verschiebung (Art. 57 § 4 k.p.a.)'],
  days:['Długość terminu z wezwania','Period stated in the summons','Тривалість строку з вимоги','Даўжыня тэрміну з патрабавання','Frist laut Schreiben'],
  last:['Ostatni dzień na odpowiedź','Last day to reply','Останній день на відповідь','Апошні дзень на адказ','Letzter Tag für die Antwort'],
  base:['Podstawa liczenia dni','Legal basis for counting the days','Підстава лічби днів','Падстава ліку дзён','Rechtsgrundlage für die Frist'],
  kpa:['art. 57 § 1 i § 4 k.p.a. – termin liczy się od dnia po doręczeniu; jeśli koniec wypada w sobotę, niedzielę lub święto, przesuwa się na najbliższy dzień roboczy.','Art. 57 §§ 1 and 4 of the Polish Code of Administrative Procedure: the period runs from the day after delivery; if the last day is a Saturday, Sunday or public holiday, it moves to the next business day.','ст. 57 § 1 і § 4 k.p.a. – строк рахується з дня після вручення; якщо кінець випадає на суботу, неділю або свято, його переносять на найближчий робочий день.','арт. 57 § 1 і § 4 k.p.a. – тэрмін лічыцца з дня пасля ўручэння; калі канец выпадае на суботу, нядзелю або свята, ён пераносіцца на бліжэйшы працоўны дзень.','Art. 57 §§ 1 und 4 k.p.a.: Die Frist läuft ab dem Tag nach der Zustellung; fällt das Ende auf Samstag, Sonntag oder Feiertag, verschiebt sie sich auf den nächsten Werktag.'],
- shift:['Koniec wypadał w dzień wolny, więc przesunięto na dzień roboczy.','The end fell on a non-working day, so it was moved to a business day.','Кінець випадав на вихідний, тож строк перенесено на робочий день.','Канец выпадаў на выхадны, таму тэрмін перанесены на працоўны дзень.','Das Ende fiel auf einen arbeitsfreien Tag, daher Verschiebung auf einen Werktag.'],
+ shift:['11 listopada to Narodowe Święto Niepodległości, więc art. 57 § 4 k.p.a. przesuwa termin na najbliższy dzień roboczy: 12.11.2026.','11 November is Independence Day, so Art. 57 § 4 k.p.a. moves the deadline to the next business day: 12.11.2026.','11 листопада – Національне свято Незалежності, тож ст. 57 § 4 k.p.a. переносить строк на наступний робочий день: 12.11.2026.','11 лістапада – Нацыянальнае свята Незалежнасці, таму арт. 57 § 4 k.p.a. пераносіць тэрмін на наступны працоўны дзень: 12.11.2026.','Der 11. November ist Unabhängigkeitstag, daher verschiebt Art. 57 § 4 k.p.a. die Frist auf den nächsten Werktag: 12.11.2026.'],
  noshift:['Ten termin wypada w dzień roboczy, więc bez przesunięcia. Gdyby wypadał w sobotę, niedzielę lub święto, art. 57 § 4 k.p.a. przesunąłby go na najbliższy dzień roboczy.','This deadline falls on a business day, so it is not moved. If it fell on a Saturday, Sunday or public holiday, Art. 57 § 4 would move it to the next business day.','Цей строк випадає на робочий день, тож без перенесення. Якби випадав на суботу, неділю або свято, ст. 57 § 4 k.p.a. перенесла б його на наступний робочий день.','Гэты тэрмін выпадае на працоўны дзень, таму без пераносу. Калі б выпадаў на суботу, нядзелю або свята, арт. 57 § 4 k.p.a. перанёс бы яго на наступны працоўны дзень.','Diese Frist fällt auf einen Werktag, daher keine Verschiebung. Fiele sie auf Samstag, Sonntag oder Feiertag, würde Art. 57 § 4 k.p.a. sie auf den nächsten Werktag verschieben.'],
  calc:['To ten sam mechanizm, co w kalkulatorze terminów.','This is the same mechanism as in the deadline calculator.','Це той самий механізм, що в калькуляторі строків.','Гэта той самы механізм, што ў калькулятары тэрмінаў.','Derselbe Mechanismus wie im Fristrechner.'],
  s3t:['Szkic odpowiedzi','Draft reply','Чернетка відповіді','Чарнавік адказу','Antwortentwurf'],
  s3s:['Asystent przygotował szkic. Możesz go poprawić. Nic nie wyjdzie z telefonu bez Twojego potwierdzenia.','The assistant prepared a draft. You can edit it. Nothing leaves this phone without your confirmation.','Асистент підготував чернетку. Можете її виправити. Нічого не вийде з телефона без вашого підтвердження.','Памочнік падрыхтаваў чарнавік. Можаце яго выправіць. Нічога не выйдзе з тэлефона без вашага пацверджання.','Der Assistent hat einen Entwurf erstellt. Sie können ihn ändern. Ohne Ihre Bestätigung verlässt nichts das Handy.'],
- sign:['Podpisz i wyślij przez e-Doręczenia','Sign and send via e-Doręczenia','Підписати й надіслати через e-Doręczenia','Падпісаць і адправіць праз e-Doręczenia','Signieren und per e-Doręczenia senden'],
+ sign:['Podpisz (DEMO) – nic nie zostanie wysłane','Sign (DEMO) – nothing will be sent','Підписати (DEMO) – нічого не буде надіслано','Падпісаць (DEMO) – нічога не будзе адпраўлена','Signieren (DEMO) – es wird nichts gesendet'],
  s4t:['Nic nie wysłano (DEMO)','Nothing was sent (DEMO)','Нічого не надіслано (DEMO)','Нічога не адпраўлена (DEMO)','Nichts wurde gesendet (DEMO)'],
  s4s:['To była symulacja. Żadne pismo nie trafiło do urzędu. W prawdziwej usłudze dopiero po Twoim podpisie poszłoby na skrzynkę e-Doręczeń.','This was a simulation. No letter was sent to the office. In a real service it would go to the e-Doręczenia inbox only after your signature.','Це була симуляція. Жоден лист не потрапив до установи. У справжній послузі він пішов би на скриньку e-Doręczenia лише після вашого підпису.','Гэта была сімуляцыя. Ніякі ліст не трапіў у ўстанову. У сапраўднай паслузе ён пайшоў бы на скрынку e-Doręczenia толькі пасля вашага подпісу.','Das war eine Simulation. Es wurde kein Schreiben an das Amt geschickt. In einem echten Dienst ginge es erst nach Ihrer Signatur an das e-Doręczenia-Postfach.'],
  inbox:['Otwórz skrzynkę','Open the inbox','Відкрити скриньку','Адкрыць скрынку','Postfach öffnen'],
@@ -52,8 +56,8 @@ function draftTxt(){
  return 'Szanowni Państwo,\nw odpowiedzi na wezwanie z dnia 19.10.2026 informuję, że w załączeniu przesyłam deklarację PCC-3 dotyczącą zakupu pojazdu Toyota Corolla (VIN JTDBR32E720123456) oraz potwierdzenie zapłaty 900 zł.\nZ poważaniem\n'+name;
 }
 function termInfo(){
- const d0=new Date('2026-10-19T12:00:00');
- const raw=(typeof addDays==='function')?addDays(d0,7):new Date('2026-10-26T12:00:00');
+ const d0=new Date('2026-11-04T12:00:00');
+ const raw=(typeof addDays==='function')?addDays(d0,7):new Date('2026-11-11T12:00:00');
  const out=(typeof shift==='function')?shift(raw):{d:raw,moved:[]};
  const fmtD=(typeof fmt==='function')?fmt:d=>d.toLocaleDateString('pl-PL');
  return {delivered:fmtD(d0), raw:fmtD(raw), end:fmtD(out.d), moved:out.moved||[], n:7};
@@ -96,9 +100,12 @@ function page(){
   const tm=termInfo();
   const shifted=tm.moved&&tm.moved.length;
   wrap(2,'<div class="card"><h3>'+e(t('s2t'))+'</h3>'
-   +'<div class="row"><span class="muted">'+e(t('delivered'))+'</span><b>19.10.2026</b></div>'
+   +'<div class="row"><span class="muted">'+e(t('letterDt'))+'</span><b>19.10.2026</b></div>'
+   +'<div class="row"><span class="muted">'+e(t('buyDt'))+'</span><b>20.10.2026</b></div>'
+   +'<div class="row"><span class="muted">'+e(t('delivered'))+'</span><b>4.11.2026</b></div>'
    +'<div class="row"><span class="muted">'+e(t('days'))+'</span><b>'+tm.n+' dni</b></div>'
-   +'<div class="row"><span class="muted">'+e(t('last'))+'</span><b>26.10.2026</b></div>'
+   +'<div class="row"><span class="muted">'+e(t('rawEnd'))+'</span><b>11.11.2026</b></div>'
+   +'<div class="row"><span class="muted">'+e(t('afterShift'))+'</span><b>12.11.2026</b></div>'
    +'<p class="v36law"><b>'+e(t('base'))+':</b> '+e(t('kpa'))+'</p>'
    +'<div class="alert '+(shifted?'y':'g')+'">⏱️<div>'+e(shifted?t('shift'):t('noshift'))+'</div></div>'
    +'<p class="muted">'+e(t('calc'))+' <a href="#/deadline">⚖️</a></p></div>');

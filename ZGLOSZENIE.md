@@ -15,7 +15,7 @@ Dodatkowy link (repozytorium): https://github.com/tomaszkrawczyk-cmd/mobywatel-k
 | Miejscowość | Warszawa |
 | Zgłaszam jako | Osoba prywatna |
 | Tytuł koncepcji * | mObywatel 3.0 – asystent, który doprowadza sprawę do końca (58 znaków) |
-| Opis * | tekst z sekcji „Pole: Opis” (3990 / 4000 znaków, minimum 30) |
+| Opis * | tekst z sekcji „Pole: Opis” (3993 / 4000 znaków, minimum 30) |
 | Link do klikalnego prototypu * | https://tomaszkrawczyk-cmd.github.io/mobywatel-koncepcja/ |
 | Dodatkowy link | propozycja: https://github.com/tomaszkrawczyk-cmd/mobywatel-koncepcja (albo link do filmu, jeśli powstanie – organizator dopuszcza film jako dodatkowy link) |
 | Polskie modele i technologie | tekst z sekcji „Pole: Polskie modele i technologie” (1418 znaków) |
@@ -32,28 +32,28 @@ Przed wysłaniem: otworzyć link prototypu w oknie prywatnym (wymóg organizator
 
 mObywatel 3.0 – asystent, który doprowadza sprawę do końca
 
-## Pole: Opis (3990 znaków, limit 4000)
+## Pole: Opis (3993 znaków, limit 4000)
 
 Problem: sprawy urzędowe są rozproszone, a człowiek nie wie, od czego zacząć. Dostaje pismo i nie rozumie terminu, gubi portfel i nie wie, co zastrzec, opiekuje się mamą lub dzieckiem i loguje się w wielu miejscach. Szczególnie dla seniorów, rodziców, opiekunów i osób, które boją się urzędu.
 
-Rozwiązanie: piszesz albo mówisz, co chcesz załatwić, a aplikacja prowadzi przez sprawę: wyjaśnia, liczy przykładowy termin z podstawą prawną, przygotowuje szkic pisma i prosi o potwierdzenie. Nic nie wysyła bez Twojej zgody. Pokaz na czterech fikcyjnych osobach (mama trójki dzieci, przedsiębiorca, opiekunka mamy, student). To koncepcja DEMO na fikcyjnych danych, działa w przeglądarce bez logowania.
+Rozwiązanie: piszesz albo mówisz, co chcesz załatwić, a aplikacja prowadzi przez sprawę: wyjaśnia, liczy przykładowy termin z podstawą prawną, przygotowuje szkic pisma i prosi o potwierdzenie. Nic nie wysyła bez Twojej zgody. Pokaz na czterech fikcyjnych osobach (mama trójki dzieci, przedsiębiorca, opiekunka mamy, student). To koncepcja DEMO na fikcyjnych danych, działa w przeglądarce bez logowania. Względem prototypu wzorcowego: działający asystent, sprawy prowadzone do końca i tryb seniora jednym dotknięciem.
 
 Co działa w prototypie:
 1. Prawdziwy asystent bez płatnego API: Gemma (Cloudflare Workers AI) → reguły w telefonie → polski Bielik 1.5B w przeglądarce, offline, z jawną zgodą na pobranie. Widać, który model odpowiada i dokąd trafia pytanie; pytania o zdrowie wymagają potwierdzenia przed wysłaniem.
-2. Cztery sprawy od początku do końca: pismo z urzędu (termin przesunięty na dzień roboczy, szkic odpowiedzi), zgubiony portfel (zastrzeżenie dokumentów i kart, 828 828 828), kończący się lek, przeprowadzka krok po kroku.
-3. Tryb seniora: duży przełącznik na górze ekranu startowego, po włączeniu na każdym ekranie, „Wyłącz” w tym samym miejscu, duże litery i przyciski, czytanie na głos; prosty język w ustawieniach. Do tego „Wnuk uczy babcię” i ściąga do wydruku.
+2. Cztery sprawy od początku do końca: pismo z urzędu (termin przesunięty na dzień roboczy, szkic odpowiedzi), zgubiony portfel (zastrzeżenie dokumentów i kart; 828 828 828 dla kart), kończący się lek, przeprowadzka krok po kroku.
+3. Tryb seniora: duży przełącznik na górze ekranu startowego, po włączeniu na każdym ekranie, „Wyłącz” w tym samym miejscu, duże litery i przyciski, czytanie na głos; prosty język włącza się razem z trybem. Do tego „Wnuk uczy babcię” i ściąga do wydruku.
 4. Konta rodzinne (DEMO): sprawy dzieci, upoważnienia o zakresie i terminie, pomoc dorosłemu za zgodą, karta rowerowa, „Jestem bezpieczny”.
 5. Pięć języków interfejsu (PL, EN, UK, BE, DE); część treści i AI zostaje po polsku.
 6. Prywatność: pokazujesz tylko to, co trzeba (np. „pełnoletni: TAK” zamiast daty urodzenia), „Kto pyta o moje dane?”, rejestr odpytań; cofnięcie zgody nie usuwa już przekazanych danych. „Druga strona”: osobny ekran firmy (wypożyczalnia) sprawdza kod bez serwera.
 7. Mój profil życiowy: zapisany tylko w tym telefonie (nie trafia do serwera ani modelu AI), a asystent buduje z niego listę spraw do pilnowania.
 8. Dokument bez zasięgu: kontrola offline z hologramem, zegarem na żywo i kodem QR podpisanym w przeglądarce (koncepcja, nie mDowód), Plan B i symulacja braku sieci. Poradnik „Prawdziwy czy podróbka?” nie zastępuje oficjalnego weryfikatora MC.
 9. Bezpieczeństwo w jednym miejscu: alerty, tryb alarmowy offline, instrukcje w wersji dla seniora, schrony (PSP), Cichy SOS i 112 tekstem (tylko DEMO), „Zgłoś oszustwo” (SMS 8080, CERT Polska, bank, policja), „Potwierdź umowę w mObywatelu”, szkolenia wGotowości.
-10. Przypomnienia i terminy: OC, dowód, przegląd, recepty; „Czy aplikacja jest gotowa?”, „Kupiłem lub sprzedałem auto – co dalej?”, stan dokumentów, które „nie znikną”.
+10. Przypomnienia i terminy: OC, dowód, przegląd, recepty; „Kupiłem lub sprzedałem auto – co dalej?”, stan dokumentów, które „nie znikną”.
 11. Moje zdrowie (DEMO): udostępnienie lekarzowi na 24 h z cofnięciem i historią; wyłączenie nie usuwa już otrzymanych kopii. AI nie diagnozuje.
 12. Wpływ obywatela: Sejm, uwagi do przepisów, petycje, „Zamrażarka”; e-głosowanie wyłącznie jako oznaczony pilotaż.
-13. Nowa warstwa (30.11.2026): alert medyczny (projekt MC „Cyber Piątka”; bez nazwy leku, szczegóły po PIN), karta parkingowa ON (wymaga zmiany prawa), trzy kanały ostrzegania (SMS RCB, SOiA od grudnia 2026, Cell Broadcast w II poł. 2027), Twój e-PIT, państwo składa wniosek po zgodzie, bezpłatny podpis kwalifikowany UE (projekt RM 17.11.2026, nie ustawa), odpis KW u notariusza, dyplom w innym kraju UE, ślub i zmiana nazwiska, szafka dokumentów od wystawcy, ochrona czasowa i karta pobytu (osoba fikcyjna), sprawy z zagranicy.
+13. Nowości: alert medyczny (projekt MC „Cyber Piątka”; bez nazwy leku, szczegóły w IKP), karta parkingowa ON (wymaga zmiany prawa), trzy kanały ostrzegania (SMS RCB, SOiA zapowiadana na grudzień 2026, Cell Broadcast w II poł. 2027), Twój e-PIT, państwo składa wniosek po zgodzie, bezpłatny podpis kwalifikowany UE (projekt RM 17.11.2026, nie ustawa), ślub i nazwisko, dyplom w UE, karta pobytu, sprawy z zagranicy.
 
-Dla jury: ścieżka 3 minuty, na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 288 tras w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
+Dla jury: ścieżka 3 minuty (#/3-minuty), na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 288 tras w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
 
 ## Pole: Polskie modele i technologie (1418 znaków)
 

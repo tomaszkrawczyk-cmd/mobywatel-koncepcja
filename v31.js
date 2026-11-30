@@ -201,7 +201,7 @@ async function upgradeV30(){
 const TIPS=[
  ['Napisz albo powiedz na dole ekranu, co chcesz załatwić, np. „zgubiłem portfel”. Odpowiada asystent: Gemma, a gdy nie działa, reguły w telefonie i polski model Bielik w przeglądarce.','#/assistant','Asystent'],
  ['Dotknij sprawy pod dokumentami. Asystent prowadzi ją do końca, z potwierdzeniem przed wysłaniem.','#/do-zalatwienia','Do załatwienia'],
- ['Włącz tryb seniora przyciskiem Aa w górnym pasku: duże litery, prosty język i czytanie na głos.','#/settings','Tryb seniora'],
+ ['Włącz tryb seniora dużym przełącznikiem na górze ekranu startowego: duże litery, prosty język i czytanie na głos.','#/home','Tryb seniora'],
  ['Zmień osobę. Każda ma inne dokumenty i sprawy, a rodzic widzi sprawy dzieci.','#/family','Konta rodziny'],
  ['Dostałeś pismo z urzędu? Asystent wyjaśni je prostymi słowami i przygotuje szkic odpowiedzi.','#/explain','Pismo po ludzku'],
  ['Przekaż firmie tylko to, co trzeba: „18+” albo „kat. B”, bez PESEL-u i adresu. Spróbuj ze stroną wypożyczalni na drugim urządzeniu.','#/udostepnij','Pokaż tylko to, co trzeba'],

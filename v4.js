@@ -20,10 +20,22 @@ function syrReport(){const m=modal(`<h3>🔊 Jak słyszysz syrenę?</h3><p class
   if(useGps&&navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>rec(Math.round(p.coords.latitude*200)/200,Math.round(p.coords.longitude*200)/200),()=>rec(52.2+Math.random()*.05,21+Math.random()*.05),{timeout:4000});else rec(52.2+Math.random()*.05,21+Math.random()*.05)}}
 
 // ---------- RODZINA ----------
-function family(){shell('👨‍👩‍👧‍👦 Rodzina',`<div class="alert b">👪<div>Sprawy dzieci w jednym miejscu: dokumenty, szkoła, zdrowie i komunikaty od służb. Dziecko 13+ widzi, jakie informacje o nim trafiają do rodzica.</div></div>
- ${KIDS.map(k=>`<a class="card kid" href="#/kid/${k.id}"><b class="av">${k.n[0]}</b><span><b>${k.n}</b><br><span class="muted">${k.w} l. • ${k.szk}</span></span>${k.id=='kuba'?'<span class="badge">1</span>':''}</a>`).join('')}
+function familyPeople(){const p=(typeof S!=='undefined'&&S.persona)||'anna';
+ if(p==='halina')return {intro:'Opieka nad mamą w jednym miejscu: upoważnienia, recepty i sprawy do pilnowania.',
+  list:[{n:'Zofia Wrona',w:84,szk:'mama · Lublin',href:'#/upowaz'}],
+  extra:card('📋 Upoważnienia i recepty',rowl('👵','Recepty i upoważnienie – mama','#/upowaz','Zofia Wrona, 84 l.')+rowl('📄','e-PIT mamy (DEMO)','#/twoj-e-pit','Zofia Wrona')+rowl('🅿️','Karta parkingowa mamy','#/karta-parkingowa'))};
+ if(p==='piotr')return {intro:'W tym pokazie Piotr Malinowski nie ma dzieci ani podopiecznych na tym koncie. Sprawy firmy i pojazdów są w innych zakładkach.',list:[],extra:''};
+ if(p==='kuba')return {intro:'W tym pokazie Jakub Lis nie ma dzieci ani podopiecznych na tym koncie.',list:[],extra:''};
+ return {intro:'Sprawy dzieci w jednym miejscu: dokumenty, szkoła, zdrowie i komunikaty od służb. Dziecko 13+ widzi, jakie informacje o nim trafiają do rodzica.',
+  list:KIDS.map(k=>({n:k.n,w:k.w,szk:k.szk,href:'#/kid/'+k.id,badge:k.id=='kuba'})),
+  extra:card('🎒 Wyprawka i świadczenia',rowl('👶','800 plus – 3 dzieci','#/flow/800','wypłata 10. dnia miesiąca')+rowl('🎒','Dobry Start 300 zł','#/home','wniosek od 1 lipca')+rowl('👨‍👩‍👧‍👦','Karta Dużej Rodziny','#/flow/kdr'))}}
+function family(){const f=familyPeople();
+ const people=f.list.map(k=>`<a class="card kid" href="${k.href}"><b class="av">${k.n[0]}</b><span><b>${k.n}</b><br><span class="muted">${k.w} l. • ${k.szk}</span></span>${k.badge?'<span class="badge">1</span>':''}</a>`).join('');
+ const empty=f.list.length?'':`<div class="card"><p class="muted">Brak dzieci i podopiecznych na tym koncie w pokazie (DEMO).</p></div>`;
+ shell('👨‍👩‍👧‍👦 Rodzina',`<div class="alert b">👪<div>${f.intro}</div></div>
+ ${people}${empty}
  ${card('🧭 Plan rodzinny na sytuacje kryzysowe',`<p class="muted">Gdzie się spotykacie, kto odbiera dzieci, kto jest kontaktem spoza miasta – gdy nie ma zasięgu.</p><a class="btn sec" href="#/plan">Otwórz plan</a>`)}
- ${card('🎒 Wyprawka i świadczenia',rowl('👶','800 plus – 3 dzieci','#/flow/800','wypłata 10. dnia miesiąca')+rowl('🎒','Dobry Start 300 zł','#/home','wniosek od 1 lipca')+rowl('👨‍👩‍👧‍👦','Karta Dużej Rodziny','#/flow/kdr'))}`,{tab:'more'})}
+ ${f.extra}`,{tab:'more'})}
 function kid(id){const k=KIDS.find(x=>x.id==id)||KIDS[0];const teen=k.w>=13;
  const ev=k.id=='kuba'?`<div class="alert r">👮<div><b>Komunikat Policji (DEMO) – 22.10, 21:40</b><br>Jakub został przewieziony do Komisariatu Policji Warszawa-Mokotów w celu wyjaśnienia zdarzenia (uszkodzenie wiaty przystankowej). Jest bezpieczny. Dyżurny: <a href="tel:478000000">47 800 00 00</a> (DEMO).<br><br><b>Twoje prawa jako rodzica:</b> masz prawo wiedzieć, gdzie jest dziecko; nieletni ma prawo do obrońcy i do obecności rodzica lub opiekuna przy przesłuchaniu. Sprawą nieletniego zajmuje się sąd rodzinny – nie dostaje on mandatu.<br><a href="#/help">Bezpłatna pomoc prawna →</a></div></div>`:'';
  shell(k.n,`<div class="card kid"><b class="av">${k.n[0]}</b><span><b>${k.n}</b><br><span class="muted">${k.w} l. • PESEL (DEMO) • ${k.szk}</span></span></div>${ev}
