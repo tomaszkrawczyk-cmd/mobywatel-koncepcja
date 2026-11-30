@@ -681,5 +681,6 @@ body.senior .v35row a{font-size:1em;padding:14px 10px}
 .v35doc h3{overflow-wrap:anywhere}
 #v35guide a,#v35fam a{overflow-wrap:anywhere}
 `;document.head.appendChild(css);
-try{injectSide();injectTips()}catch(_){}
+try{injectSide();injectTips();inject()}catch(_){}
+[80,400,1200].forEach(ms=>setTimeout(()=>{try{inject()}catch(_){}},ms));
 })();
