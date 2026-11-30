@@ -15,7 +15,7 @@ Dodatkowy link (repozytorium): https://github.com/tomaszkrawczyk-cmd/mobywatel-k
 | Miejscowość | Warszawa |
 | Zgłaszam jako | Osoba prywatna |
 | Tytuł koncepcji * | mObywatel 3.0 – asystent, który doprowadza sprawę do końca (58 znaków) |
-| Opis * | tekst z sekcji „Pole: Opis” (3618 / 4000 znaków, minimum 30) |
+| Opis * | tekst z sekcji „Pole: Opis” (4000 / 4000 znaków, minimum 30) |
 | Link do klikalnego prototypu * | https://tomaszkrawczyk-cmd.github.io/mobywatel-koncepcja/ |
 | Dodatkowy link | propozycja: https://github.com/tomaszkrawczyk-cmd/mobywatel-koncepcja (albo link do filmu, jeśli powstanie – organizator dopuszcza film jako dodatkowy link) |
 | Polskie modele i technologie | tekst z sekcji „Pole: Polskie modele i technologie” (1418 znaków) |
@@ -32,27 +32,28 @@ Przed wysłaniem: otworzyć link prototypu w oknie prywatnym (wymóg organizator
 
 mObywatel 3.0 – asystent, który doprowadza sprawę do końca
 
-## Pole: Opis (3618 znaków, limit 4000)
+## Pole: Opis (4000 znaków, limit 4000)
 
-Problem: sprawy urzędowe są rozproszone, a człowiek nie wie, od czego zacząć. Dostaje pismo i nie rozumie terminu, gubi portfel i nie wie, co zastrzec, opiekuje się mamą lub dzieckiem i loguje się w wielu miejscach. Dla kogo: dla każdego, a szczególnie dla seniorów, rodziców, opiekunów i osób, które boją się urzędu.
+Problem: sprawy urzędowe są rozproszone, a człowiek nie wie, od czego zacząć. Dostaje pismo i nie rozumie terminu, gubi portfel i nie wie, co zastrzec, opiekuje się mamą lub dzieckiem i loguje się w wielu miejscach. Szczególnie dla seniorów, rodziców, opiekunów i osób, które boją się urzędu.
 
 Rozwiązanie: piszesz albo mówisz, co chcesz załatwić, a aplikacja prowadzi sprawę do końca: wyjaśnia, liczy termin z podstawą prawną, przygotowuje pismo i prosi o potwierdzenie. Nic nie wysyła bez Twojej zgody. Pokaz na czterech fikcyjnych osobach (mama trójki dzieci, przedsiębiorca, opiekunka mamy, student) – każda ma inny start, terminy i sprawy. To koncepcja DEMO na fikcyjnych danych, działa w przeglądarce bez logowania.
 
 Co działa lepiej niż prototyp referencyjny Janusza Cieszyńskiego (tam w przeglądarce rozmowy to przygotowane scenariusze):
-1. Prawdziwy asystent bez płatnego API: Gemma (Cloudflare Workers AI) → reguły w telefonie → polski Bielik 1.5B w przeglądarce, offline, z jawną zgodą na pobranie. Można podać własny klucz do Bielika 11B lub PLLuM 12B. Widać, który model odpowiada i dokąd trafia pytanie; pytania o zdrowie wymagają potwierdzenia przed wysłaniem.
-2. Cztery sprawy od początku do końca: pismo z urzędu (termin przesunięty na dzień roboczy, szkic odpowiedzi), zgubiony portfel (zastrzeżenie dowodu, paszportu i prawa jazdy, karty przez bank i 828 828 828), kończący się lek, przeprowadzka krok po kroku.
+1. Prawdziwy asystent bez płatnego API: Gemma (Cloudflare Workers AI) → reguły w telefonie → polski Bielik 1.5B w przeglądarce, offline, z jawną zgodą na pobranie. Widać, który model odpowiada i dokąd trafia pytanie; pytania o zdrowie wymagają potwierdzenia przed wysłaniem.
+2. Cztery sprawy od początku do końca: pismo z urzędu (termin przesunięty na dzień roboczy, szkic odpowiedzi), zgubiony portfel (zastrzeżenie dokumentów i kart, 828 828 828), kończący się lek, przeprowadzka krok po kroku.
 3. Tryb seniora: jeden przełącznik na samej górze każdego ekranu, „Wyłącz” w tym samym miejscu, duże litery i przyciski, czytanie na głos, prosty język. Do tego „Wnuk uczy babcię” i ściąga do wydruku.
 4. Konta rodzinne: dokumenty i sprawy dzieci, upoważnienia, opieka nad rodzicem, karta rowerowa dziecka, przycisk „Jestem bezpieczny” dla bliskich.
 5. Pięć języków jednym dotknięciem: polski, angielski, ukraiński, białoruski i niemiecki.
-6. Prywatność: pokazujesz tylko to, co trzeba (np. „pełnoletni: TAK” zamiast daty urodzenia), „Kto pyta o moje dane?” z polami nadmiarowymi, rejestr „kto sprawdzał moje dane”, cofanie zgody. „Druga strona”: osobny ekran firmy (wypożyczalnia) sprawdza kod bez serwera.
+6. Prywatność: pokazujesz tylko to, co trzeba (np. „pełnoletni: TAK” zamiast daty urodzenia), „Kto pyta o moje dane?”, rejestr odpytań, cofanie zgody. „Druga strona”: osobny ekran firmy (wypożyczalnia) sprawdza kod bez serwera.
 7. Mój profil życiowy: zapisany tylko w tym telefonie (nie trafia do serwera ani modelu AI), a asystent buduje z niego listę spraw do pilnowania.
 8. Dokument bez zasięgu: kontrola offline z hologramem, zegarem na żywo i kodem QR podpisanym w przeglądarce, Plan B i symulacja braku sieci. Weryfikator „Prawdziwy czy podróbka?” chroni przed fałszywym mObywatelem.
-9. Bezpieczeństwo w jednym miejscu: alerty, tryb alarmowy offline, instrukcje w wersji dla seniora, schrony (odesłanie do „Gdzie się ukryć” PSP), Cichy SOS, 112 tekstem, „Zgłoś oszustwo” (SMS 8080, CERT Polska, bank, policja), „Potwierdź umowę w mObywatelu”, szkolenia wGotowości.
+9. Bezpieczeństwo w jednym miejscu: alerty, tryb alarmowy offline, instrukcje w wersji dla seniora, schrony (PSP), Cichy SOS, 112 tekstem, „Zgłoś oszustwo” (SMS 8080, CERT Polska, bank, policja), „Potwierdź umowę w mObywatelu”, szkolenia wGotowości.
 10. Przypomnienia i terminy: OC, dowód, przegląd, recepty; „Czy aplikacja jest gotowa?”, „Kupiłem lub sprzedałem auto – co dalej?”, stan dokumentów, które „nie znikną”.
 11. Moje zdrowie: udostępnienie lekarzowi na 24 h z cofnięciem i historią dostępu, karta ratunkowa. AI nie diagnozuje.
 12. Wpływ obywatela: Sejm, uwagi do przepisów, petycje, „Zamrażarka”; e-głosowanie wyłącznie jako oznaczony pilotaż.
+13. Nowa warstwa (30.11.2026): alert medyczny (projekt MC „Cyber Piątka”; bez nazwy leku, szczegóły po PIN), karta parkingowa ON (wymaga zmiany prawa), trzy kanały ostrzegania (SMS RCB, SOiA od grudnia 2026, Cell Broadcast w II poł. 2027), Twój e-PIT, państwo składa wniosek po zgodzie, bezpłatny podpis kwalifikowany UE (projekt z 17.11.2026), odpis KW u notariusza, dyplom w innym kraju UE, ślub i zmiana nazwiska, szafka dokumentów od wystawcy, ochrona czasowa i karta pobytu (osoba fikcyjna), sprawy z zagranicy. DEMO ze źródłami, w 5 językach i trybie seniora.
 
-Dla jury: na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 263 ekranów w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
+Dla jury: na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 282 ekranów w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
 
 ## Pole: Polskie modele i technologie (1418 znaków)
 
@@ -62,12 +63,13 @@ Bielik 11B v3 i PLLuM 12B (CYFRAGOVPL): gotowe profile w ustawieniach asystenta 
 Polskie dane publiczne na żywo, bez klucza: API Sejmu (posiedzenia, ELI – akty prawne), KRS Otwarte API (Ministerstwo Sprawiedliwości), Biała lista VAT (Ministerstwo Finansów). Odesłania do polskich usług: CERT Polska (SMS 8080, incydent.cert.pl), „Gdzie się ukryć” PSP, info.mobywatel.gov.pl.
 Koncepcyjnie (opis, bez integracji): basal (modele decyzyjne Remigiusza Kinasa na bazie Bielika) do rozpoznawania intencji i Zeccer (polska sieć punktów druku) do drukowania pism. Prototyp nie jest powiązany z autorami tych rozwiązań.
 
-## Test końcowy (30.11.2026, wersja na żywo z GitHub Pages)
+## Test końcowy (30.11.2026, po v35, wersja na żywo z GitHub Pages)
 
 - Headless Chrome (Playwright), adres z `?bielik=0`, każdy przebieg w nowym, pustym profilu (bez ciasteczek i logowania – odpowiednik okna prywatnego; strona nie ustawia żadnych ciasteczek).
-- 263 trasy (`#/…`) zebrane z kodu (app.js, v3–v34.js, index.html) i z linków na ekranach.
-- Macierz: telefon 390×844 i komputer 1366×900 × tryb zwykły i tryb seniora (PL) oraz EN, UK, BE, DE na telefonie (zwykły) i komputerze (senior) – 12 przebiegów, 3156 ekranów, 0 pustych ekranów.
-- Błędy: jedyny błąd strony to znany `#/ballot` bez identyfikatora głosowania (wejście tylko z listy głosowań z id). Poza tym przerwane przy szybkim przechodzeniu zapytania do API Sejmu (ERR_ABORTED – nie są błędem; API odpowiada 200).
+- 282 trasy (`#/…`) zebrane z kodu (app.js, v3–v35.js, index.html) i z linków na ekranach, w tym 12 nowych spraw z v35.
+- Macierz: telefon 390×844 i komputer 1440×900 × tryb zwykły i tryb seniora (PL) oraz EN, UK, BE, DE na telefonie (zwykły) i komputerze (senior) – 12 przebiegów, 3384 ekrany, 0 pustych ekranów, 0 poziomych przepełnień na 390 px.
+- Błędy: jedyny błąd strony to znany `#/ballot` bez identyfikatora głosowania (wejście tylko z listy głosowań z id) – 1 na przebieg. W jednym przebiegu (mobile-senior, PL) przejściowy 503 przy ładowaniu `v9.js` podczas wdrażania; kolejny przebieg bez tego błędu. Gemma (Cloudflare Worker `mobywatel-asystent`) odpowiada z github.io (POST ping → 200, „ok”).
+- Formularza konkursowego nie wysłano – tekst opisu (4000 znaków) czeka na zatwierdzenie Tomasza.
 - Ręczne kliknięcia: przełącznik trybu seniora na górze (Włącz → „Wyłącz” w tym samym miejscu → wyłączenie), wybór języka w oknie przy pierwszym wejściu i z przycisku 🌐 – PL, EN, UK, BE, DE bez błędów.
 
 ## Prototyp referencyjny → Nasza wersja
@@ -146,7 +148,7 @@ Na telefonach bez WebGPU Bielik działa na procesorze (WASM) i nie zalicza testu
 - **Instrukcja krok po kroku** (gdy WebGPU brak albo adapter = null): `chrome://flags` → wyszukaj „WebGPU” → „Unsafe WebGPU Support” = Enabled (oraz „WebGPU Developer Features”, jeśli jest) → Relaunch → otwórz prototyp z `?bielik=1` (model jest w pamięci przeglądarki, nie pobiera się ponownie). Są przyciski kopiowania `chrome://flags`, adresu flagi i adresu z `?bielik=1` oraz uczciwa uwaga, że strona nie może sama zmienić ustawień przeglądarki. Źródło: Chrome for Developers – WebGPU Troubleshooting oraz „What's New in WebGPU (Chrome 121)”.
 - **„Użyj Bielika mimo wszystko”** (localStorage `mob24_bielik_force` albo `?bielik=force`): pomija próg testu szybkości, odpowiada Bielik z limitem 90 s zamiast 20 s, w czacie jest widoczne ostrzeżenie „odpowiedzi wolniejsze” z przyciskiem „Wyłącz”. Gdy Bielik zawiedzie: Gemma (ze zwykłą zgodą na wysyłkę), potem reguły w telefonie, z komunikatem. Gdy ustawienie jest wyłączone, kolejność Gemma → reguły → Bielik i zgoda lub odliczanie przed pobraniem pozostają bez zmian.
 
-## v25–v34 w skrócie (stan kodu 27.11.2026)
+## v25–v35 w skrócie
 
 - v25: „Gdzie trafia moje pytanie?” (`#/gdzie-trafia`) i „Pismo krótko i konkretnie” (`#/pismo-krotko`).
 - v26: „Kupiłem lub sprzedałem auto – co dalej?” (`#/auto-co-dalej`), „Czy aplikacja jest gotowa?” (`#/gotowosc`).
@@ -158,6 +160,7 @@ Na telefonach bez WebGPU Bielik działa na procesorze (WASM) i nie zalicza testu
 - v32: pięć języków (PL, EN, UK, BE, DE), nic nie jest zwinięte.
 - v33: dokument bez zasięgu (`#/offline`, `#/kontrola`) i Bezpieczeństwo w jednym miejscu (`#/bezpieczenstwo`) z „Jestem bezpieczny”.
 - v34: tryb seniora na samej górze, przejrzysty ekran startowy.
+- v35 (30.11.2026): 12 nowych spraw – alert medyczny (`#/alert-medyczny`, projekt MC „Cyber Piątka”), karta parkingowa ON (`#/karta-parkingowa`, dziś wniosek tylko osobiście), trzy kanały ostrzegania (`#/kanaly-alertow`: SMS RCB, SOiA – grudzień 2026, Cell Broadcast – 2. połowa 2027), Twój e-PIT (`#/twoj-e-pit`), państwo składa wniosek (`#/panstwo-sklada`), podpis kwalifikowany UE (`#/podpis-ue`, projekt z 17.11.2026), odpis KW (`#/ksiega-wieczysta`), dyplom w innym kraju UE (`#/dyplom-ue`), ślub (`#/slub`), szafka od wystawcy (`#/szafka`), ochrona czasowa i karta pobytu (`#/ochrona-czasowa`, osoba fikcyjna), sprawy z zagranicy (`#/z-zagranicy`). DEMO, źródła, PL/EN/UK/BE/DE, tryb seniora.
 
 ## Do odnotowania (nie wdrażane)
 
