@@ -53,7 +53,7 @@ Co działa w prototypie:
 12. Wpływ obywatela: Sejm, uwagi do przepisów, petycje, „Zamrażarka”; e-głosowanie wyłącznie jako oznaczony pilotaż.
 13. Nowa warstwa (30.11.2026): alert medyczny (projekt MC „Cyber Piątka”; bez nazwy leku, szczegóły po PIN), karta parkingowa ON (wymaga zmiany prawa), trzy kanały ostrzegania (SMS RCB, SOiA od grudnia 2026, Cell Broadcast w II poł. 2027), Twój e-PIT, państwo składa wniosek po zgodzie, bezpłatny podpis kwalifikowany UE (projekt RM 17.11.2026, nie ustawa), odpis KW u notariusza, dyplom w innym kraju UE, ślub i zmiana nazwiska, szafka dokumentów od wystawcy, ochrona czasowa i karta pobytu (osoba fikcyjna), sprawy z zagranicy.
 
-Dla jury: ścieżka 3 minuty, na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 282 tras w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
+Dla jury: ścieżka 3 minuty, na komputerze telefon z panelem „Co sprawdzić” i listą ekranów obok, a w aplikacji wyszukiwarka wszystkich usług według sytuacji życiowych. Prototyp przechodzi automatyczny test 288 tras w trybie zwykłym i seniora, na telefonie i komputerze, w 5 językach. Uczciwie o granicach: część funkcji wymaga zmian prawa lub umów, kody QR i zgłoszenia są demonstracyjne (DEMO), nic nie trafia do urzędu.
 
 ## Pole: Polskie modele i technologie (1418 znaków)
 
