@@ -59,7 +59,7 @@ function termInfo(){
  return {delivered:fmtD(d0), raw:fmtD(raw), end:fmtD(out.d), moved:out.moved||[], n:7};
 }
 function nav(n,next,extra){
- const nxt=next||((n<4)?'<button type="button" class="btn v36big" onclick="v36Go('+(n+1)+')">'+e(t('next'))+'</button>':'');
+ const nxt=(next==null)?((n<4)?'<button type="button" class="btn v36big" onclick="v36Go('+(n+1)+')">'+e(t('next'))+'</button>':''):next;
  return '<div class="v36nav">'
   +(n>1?'<button type="button" class="btn ghost v36big" onclick="v36Go('+(n-1)+')">'+e(t('back'))+'</button>':'')
   +nxt+(extra||'')+'</div>';
@@ -67,7 +67,8 @@ function nav(n,next,extra){
 function wrap(n,inner,extraBtn){
  const bar='<p class="v36step" '+lang()+'>'+e(t('step').replace('{n}',n))+' · '+DEMO+'</p>'
   +'<div class="v36dots" aria-hidden="true">'+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
- shell(t('title'),'<div class="v36path" '+lang()+'>'+bar+inner+nav(n,null,extraBtn)+'</div>',{tab:'more'});
+ const autoNext=n<3; // krok 3 kończy się podpisem, bez osobnego „Dalej”
+ shell(t('title'),'<div class="v36path" '+lang()+'>'+bar+inner+nav(n,autoNext?null:'',extraBtn)+'</div>',{tab:'more'});
 }
 window.v36Go=function(n){go(n)};
 window.v36Sign=function(){
